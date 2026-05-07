@@ -1,1 +1,33 @@
 
+from task_generator import TaskGenerator
+
+
+class DemoNetwork:
+    def __init__(self):
+        self.node_positions = {
+            1: (100.0, 100.0),
+            2: (250.0, 120.0),
+            3: (400.0, 240.0),
+            4: (520.0, 320.0),
+            5: (660.0, 420.0),
+        }
+        self.degrees = {
+            1: 2,
+            2: 5,
+            3: 9,
+            4: 4,
+            5: 1,
+        }
+
+    def get_all_nodes_by_type(self, node_type):
+        return list(self.node_positions.keys())
+
+    def get_node_degree(self, node_id):
+        return self.degrees[node_id]
+
+
+if __name__ == "__main__":
+    generator = TaskGenerator(DemoNetwork(), seed=7)
+    for tick in [0, 288, 432, 720, 1008, 1300]:
+        tasks = generator.generate_as_lists(tick)
+        print(f"Tick {tick}: {tasks}")
